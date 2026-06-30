@@ -346,6 +346,8 @@ void loop()
     float input[INPUT_SIZE];
     makeInput(input);
 
+    switchPulse = false;
+
     updateReservoir(input);
 
     float features[FEATURE_SIZE];
@@ -374,9 +376,6 @@ void loop()
             << prediction
             << std::endl;
     }
-
-    // 反転パルスは1ステップだけ
-    switchPulse = false;
 
     delay(LOOP_DELAY_MS);
 }
